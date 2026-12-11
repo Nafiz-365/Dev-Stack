@@ -2,6 +2,8 @@
 
 A modern, responsive web application for exploring and curating your ideal technology stack. Browse through curated frontend, backend, database, and DevOps technologies, compare them side by side, and build the perfect stack for your next project.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://b14-dev-stack.netlify.app/)
+
 ## 🛠 Technologies Used
 
 - **React 19** - Component-based UI with the latest `use()` hook
@@ -14,11 +16,87 @@ A modern, responsive web application for exploring and curating your ideal techn
 
 ## ✨ Key Features
 
-1. **Interactive Technology Explorer** - Browse 14+ curated technologies with detailed cards showing ratings, difficulty levels, and category badges. Add technologies to your personal stack with a single click.
+1. **Interactive Technology Explorer** - Browse 14 curated technologies with detailed cards showing ratings, difficulty levels, and category badges. Add technologies to your personal stack with a single click.
 
 2. **Smart Stack Management** - A dynamic sidebar panel that tracks your selected technologies in real-time. Includes duplicate prevention with warning alerts, individual item removal, and a bulk "Remove All" option.
 
 3. **Fully Responsive Design** - Seamlessly adapts across mobile, tablet, and desktop with a collapsible hamburger menu, responsive grid layouts, and a beautiful gradient brand theme (orange to pink to violet).
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Nafiz-365/Dev-Stack.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd Dev-Stack
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in the terminal to view the application.
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+The production files will be generated in the `dist` directory.
+
+## 📁 Project Structure
+
+```text
+Dev-Stack/
+├── public/
+│   ├── data.json
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── technologies/
+│   │   │   ├── AvailableTechnologies.tsx
+│   │   │   ├── StackItemCard.tsx
+│   │   │   ├── StackPanel.tsx
+│   │   │   ├── TechCard.tsx
+│   │   │   └── Technologies.tsx
+│   │   ├── Banner.tsx
+│   │   ├── Footer.tsx
+│   │   └── NavBar.tsx
+│   ├── types/
+│   │   └── technology.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── tsconfig.app.json
+└── tsconfig.node.json
+```
 
 ## 📸 Live Demo
 
@@ -35,7 +113,7 @@ JSX is a syntax extension for JavaScript that lets us write HTML-like code insid
 Props are data passed from a parent component to a child component - they are read-only and the child cannot change them. State is data that belongs to a component itself and can be changed using `useState`. When state changes, the component re-renders automatically.
 
 ### 3. What does the useState hook do, and where did you use it in this project?
-`useState` lets us add state variables to functional components. It returns an array with the current value and a setter function. I used it in `Technologies.tsx` for `selectedTechnologies` to track which techs the user added, in `NavBar.tsx` for `isMenuOpen` to toggle the mobile menu, and in `App.tsx` for `technologiesPromise` to store the fetch promise.
+`useState` lets us add state variables to functional components. It returns an array with the current value and a setter function. I used it in `Technologies.tsx` for `selectedTechnologies` to track which technologies the user added, in `NavBar.tsx` for `isMenuOpen` to toggle the mobile menu, and in `App.tsx` to store the technology fetch promise.
 
 ### 4. What does the useEffect hook do, and why did you need it to load the JSON data?
 `useEffect` runs side effects after a component renders, like fetching data, setting up subscriptions, or updating the DOM. However, in this project I used React 19's newer `use()` hook with `Suspense` instead of `useEffect` for data loading. The `use()` hook resolves the promise directly and `Suspense` shows a loading state while waiting.
